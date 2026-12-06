@@ -1,0 +1,7 @@
+IF DB_ID('stg') IS NULL
+    CREATE DATABASE stg;
+GO
+
+IF DB_ID('dwh') IS NULL
+    CREATE DATABASE dwh;
+GO
