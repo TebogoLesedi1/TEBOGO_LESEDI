@@ -17,7 +17,6 @@ BEGIN
         category VARCHAR(100),
         sub_category VARCHAR(100),
         sku VARCHAR(50) NOT NULL UNIQUE,
-        supplier VARCHAR(150),
         created_at DATETIME2 DEFAULT SYSDATETIME(),
         updated_at DATETIME2 DEFAULT SYSDATETIME()
     );
