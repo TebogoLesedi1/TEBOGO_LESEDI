@@ -28,3 +28,32 @@ BEGIN
     );
 END;
 GO
+
+-- Insert  customer records from raw data
+INSERT INTO
+    [stg].[dbo].[stg_dim_customers](
+    [Customer_first_name],
+    [Customer_last_name],
+    [Customer_email],
+    [Customer_phone] ,
+    [Customer_city] ,
+    [Customer_province] ,
+    [Customer_loyalty_tier] ,
+    [Customer_since]
+    )
+SELECT
+    [Customer_first_name],
+    [Customer_last_name],
+    [Customer_email],
+    [Customer_phone] ,
+    [Customer_city] ,
+    [Customer_province] ,
+    [Customer_loyalty_tier] ,
+    [Customer_since]
+ FROM [stg].[dbo].[BrightLearn_Raw_Data]
+
+
+-- Verification Query: Display loaded customer dimension records
+SELECT
+    *
+FROM [stg].[dbo].[stg_dim_customers]
