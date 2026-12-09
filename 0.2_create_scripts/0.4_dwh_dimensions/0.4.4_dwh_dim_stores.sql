@@ -1,10 +1,10 @@
 
 -- 1. Create the permanent production Dimension table
-IF OBJECT_ID('dbo.dwh_dim_stores', 'U') IS NULL
+IF OBJECT_ID('dbo.dwh_dim_store', 'U') IS NULL
 BEGIN
-    CREATE TABLE dbo.dwh_dim_stores
+    CREATE TABLE dbo.dwh_dim_store
     (
-        store_key      INT IDENTITY(1,1) PRIMARY KEY, -- The true surrogate key for your DWH
+        Store_ID      INT IDENTITY(1,1) PRIMARY KEY, -- The true surrogate key for your DWH
         store_name     NVARCHAR(150) NOT NULL,        -- Expanded to prevent string truncation errors
         store_city     NVARCHAR(100) NOT NULL,
         store_province NVARCHAR(100) NOT NULL,
@@ -19,7 +19,7 @@ END;
 TRUNCATE TABLE dbo.dwh_dim_stores;
 
 -- 3. Extract, clean, and insert only unique store records
-INSERT INTO dbo.dwh_dim_stores (
+INSERT INTO dbo.dwh_dim_store (
     [store_name], 
     [store_city],
     [store_province],
@@ -39,4 +39,4 @@ WHERE [Store_Name] IS NOT NULL
    OR [Store_manager] IS NOT NULL;
 
 -- 4. Verification Query
-SELECT * FROM dbo.dwh_dim_stores;
+SELECT * FROM dbo.dwh_dim_store;

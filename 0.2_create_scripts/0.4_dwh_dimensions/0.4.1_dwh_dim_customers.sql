@@ -1,12 +1,28 @@
-USE dwh; 
-GO
+-- Optional: switch to your warehouse database first if you have a separate one
+-- USE dev_brightmart_dwh;
+-- GO
 
--- 1. Truncate your target table first if you want to clear out the current messy data
-TRUNCATE TABLE dbo.dwh_dim_customers;;
-GO
+IF OBJECT_ID('dbo.dwh_dim_customer', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.dwh_dim_customer
+    (
+        customer_id           INT IDENTITY(1,1) PRIMARY KEY,
+        customer_first_name   VARCHAR(100) NOT NULL,
+        customer_last_name    VARCHAR(100) NOT NULL,
+        customer_email        VARCHAR(255) NOT NULL,
+        customer_phone        VARCHAR(50) NOT NULL,
+        customer_city         VARCHAR(100) NOT NULL,
+        customer_province     VARCHAR(100) NOT NULL,
+        customer_loyalty_tier VARCHAR(50) NOT NULL,
+        customer_since        DATE,
+        created_at            DATETIME2 DEFAULT SYSDATETIME(),
+        updated_at            DATETIME2 DEFAULT SYSDATETIME()
+    );
+END;
 
--- 2. Repopulate while filtering out entirely empty source records
-INSERT INTO dbo.dwh_dim_customers (
+TRUNCATE TABLE dbo.dwh_dim_customer;
+
+INSERT INTO dbo.dwh_dim_customer (
     [customer_first_name],
     [customer_last_name],
     [customer_email],
@@ -16,7 +32,7 @@ INSERT INTO dbo.dwh_dim_customers (
     [customer_loyalty_tier],
     [customer_since]
 )
-SELECT DISTINCT 
+SELECT DISTINCT
     ISNULL([customer_first_name], 'Unknown First Name'),
     ISNULL([customer_last_name], 'Unknown Last Name'),
     ISNULL([customer_email], 'N/A'),
@@ -24,14 +40,10 @@ SELECT DISTINCT
     ISNULL([customer_city], 'Unknown City'),
     ISNULL([customer_province], 'Unknown Province'),
     ISNULL([customer_loyalty_tier], 'Standard'),
-    TRY_CONVERT(DATE, [customer_since]) 
+    TRY_CONVERT(DATE, [customer_since])
 FROM [stg].[dbo].[stg_dim_customers]
--- FIX: This condition drops any record that is completely blank in your source data
-WHERE [customer_first_name] IS NOT NULL 
-   OR [customer_last_name] IS NOT NULL 
-   OR [customer_email] IS NOT NULL; 
-GO
+WHERE [customer_first_name] IS NOT NULL
+   OR [customer_last_name] IS NOT NULL
+   OR [customer_email] IS NOT NULL;
 
--- 3. Verification Query (Row 78 will now be gone)
-SELECT * FROM dbo.dwh_dim_customers;
-GO
+SELECT * FROM dbo.dwh_dim_customer;

@@ -1,11 +1,11 @@
 
 -- 1. Create the permanent production Dimension table
-IF OBJECT_ID('dbo.dwh_dim_cashier', 'U') IS NULL
+IF OBJECT_ID('dbo.dwh_dim_cashiers', 'U') IS NULL
 BEGIN
-    CREATE TABLE dbo.dwh_dim_cashier
+    CREATE TABLE dbo.dwh_dim_cashiers
     (
-        cashier_key  INT IDENTITY(1,1) PRIMARY KEY, -- True surrogate key for your DWH
-        cashier_name VARCHAR(150) NOT NULL UNIQUE,  -- Unique business identifier
+        cashier_ID INT IDENTITY(1, 1) PRIMARY KEY,
+        cashier_name VARCHAR(150) NOT NULL UNIQUE, 
         created_at   DATETIME2 DEFAULT SYSDATETIME(),
         updated_at   DATETIME2 DEFAULT SYSDATETIME()
     );
@@ -15,7 +15,7 @@ END;
 DELETE FROM dbo.dwh_dim_cashier;
 
 -- 3. Extract, clean, and insert only unique records safely
-INSERT INTO dbo.dwh_dim_cashier (
+INSERT INTO dbo.dwh_dim_cashiers (
     [cashier_name]
 )
 SELECT DISTINCT 
@@ -25,9 +25,9 @@ WHERE c.[cashier_name] IS NOT NULL
   -- Safeguard constraint check to completely eliminate duplicate collisions
   AND NOT EXISTS (
       SELECT 1 
-      FROM dbo.dwh_dim_cashier target
+      FROM dbo.dwh_dim_cashiers target
       WHERE target.cashier_name = ISNULL(c.[cashier_name], 'Unknown Cashier')
   );
 
 -- 4. Verification Query
-SELECT * FROM dbo.dwh_dim_cashier;
+SELECT * FROM dbo.dwh_dim_cashiers;

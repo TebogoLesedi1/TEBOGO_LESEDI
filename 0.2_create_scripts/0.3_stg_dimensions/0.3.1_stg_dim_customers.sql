@@ -9,9 +9,6 @@
       ,[customer_since]
    FROM [stg].[dbo].[BrightLearn_Raw_Data]*/
 
-   USE stg;
-GO
-
 IF OBJECT_ID('stg_dim_customers', 'U') IS NULL
 BEGIN
     CREATE TABLE stg_dim_customers
@@ -27,7 +24,6 @@ BEGIN
         customer_since DATE
     );
 END;
-GO
 
 -- Insert  customer records from raw data
 INSERT INTO

@@ -7,7 +7,6 @@ FROM [stg].[dbo].[BrightLearn_Raw_Data]
 */
 -- 1. Clean up existing staging table safely
 DROP TABLE IF EXISTS [stg].[dbo].[stg_dim_product];
-GO
 
 --2. create staging table 
 IF OBJECT_ID('dbo.stg_dim_product', 'U') IS NULL
