@@ -19,6 +19,8 @@ CREATE TABLE  [stg].[dbo].[fact_brightmart](
         Customer_ID INT NULL,
         Store_ID INT NULL,
         Product_id INT  NULL,
+       cashier_id INT NULL,
+       supplier INT NULL,
         Transaction_amount DECIMAL(10, 2) NOT NULL,
         Transaction_discount DECIMAL(10, 2) NOT NULL,
         Unit_price DECIMAL(10, 2) NOT NULL,
