@@ -4,7 +4,7 @@ IF OBJECT_ID('dbo.dwh_dim_payment_method', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.dwh_dim_payment_method
     (
-        payment_method_key INT IDENTITY(1,1) PRIMARY KEY, -- True surrogate key for your DWH
+        payment_ID INT IDENTITY(1,1) PRIMARY KEY, -- True surrogate key for your DWH
         payment_method     VARCHAR(50) NOT NULL UNIQUE,   -- Enforces data integrity
         created_at         DATETIME2 DEFAULT SYSDATETIME(),
         updated_at         DATETIME2 DEFAULT SYSDATETIME()
