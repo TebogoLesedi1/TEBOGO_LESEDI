@@ -7,6 +7,7 @@ DROP TABLE IF EXISTS [dbo].[stg_dim_cashier];
 
 -- 2. Create a lightweight, pure staging table
 CREATE TABLE [dbo].[stg_dim_cashier] (
+    cashier_ID  INT  IDENTITY(1,1) PRIMARY KEY,
     [cashier_name] VARCHAR(150),
     [created_at]   DATETIME2 DEFAULT SYSUTCDATETIME(),
     [updated_at]   DATETIME2 DEFAULT SYSUTCDATETIME()
