@@ -11,7 +11,7 @@ IF OBJECT_ID('dbo.stg_dim_product', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.stg_dim_product
     (
-        product_key INT IDENTITY(1,1) PRIMARY KEY,
+        product_ID INT IDENTITY(1,1) PRIMARY KEY,
         product_name VARCHAR(150),
         category VARCHAR(100),
         sub_category VARCHAR(100),
