@@ -1,12 +1,11 @@
 
--- Force a hard drop to remove the old schema and get rid of the supplier_key column permanently
 DROP TABLE IF EXISTS dbo.dwh_dim_product;
 
 
 -- Recreate the table 
 CREATE TABLE dbo.dwh_dim_product
 (
-    product_key  INT IDENTITY(1,1) PRIMARY KEY, 
+    product_ID  INT IDENTITY(1,1) PRIMARY KEY, 
     product_name VARCHAR(150) NOT NULL,
     category     VARCHAR(100) NOT NULL,
     sub_category VARCHAR(100) NOT NULL,
