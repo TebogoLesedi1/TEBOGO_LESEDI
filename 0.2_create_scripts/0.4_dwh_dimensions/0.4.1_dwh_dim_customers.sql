@@ -1,7 +1,3 @@
--- Optional: switch to your warehouse database first if you have a separate one
--- USE dev_brightmart_dwh;
--- GO
-
 IF OBJECT_ID('dbo.dwh_dim_customer', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.dwh_dim_customer
